@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irfan — Static Web Developer</title>
+  <meta name="description" content="Fast, modern static websites for brands and founders. Zero monthly server bloat. Starting at ₹4,999 ($60)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Handwriting Signature Preloader (Executive Cursive) -->
+  <div id="preloader" class="preloader" aria-label="Loading Monoframe">
+    <div class="preloader-inner">
+      <svg class="signature-svg preloader-sig" viewBox="0 0 430 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monoframe executive cursive signature">
+        <defs>
+          <linearGradient id="sig-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f8fafc" />
+            <stop offset="55%" stop-color="#c7d2fe" />
+            <stop offset="100%" stop-color="#6366f1" />
+          </linearGradient>
+        </defs>
+
+        <!-- Bold slanted "M" entry -->
+        <path class="sig-path sig-m" d="
+          M 14 54 C 24 22, 54 10, 74 22 C 62 42, 48 68, 38 92
+          C 52 60, 74 26, 92 18 C 84 44, 72 72, 66 90
+          C 78 62, 102 30, 120 22 C 110 48, 98 74, 100 80"
+          stroke="url(#sig-grad)"
+          stroke-width="4.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- Fast slanted cursive "onoframe" with tight, disconnected "r" and "a" -->
+        <path class="sig-path sig-main" d="
+          M 100 80
+          C 108 78, 118 62, 126 56
+          C 118 62, 116 74, 124 76 C 132 77, 140 64, 134 56 C 130 52, 123 55, 126 60
+          C 134 60, 142 56, 148 52
+          C 144 62, 141 72, 143 76 C 149 62, 158 51, 166 52 C 170 54, 166 67, 169 75
+          C 176 77, 185 62, 192 55
+          C 184 61, 182 74, 190 76 C 198 77, 206 64, 200 56 C 196 52, 189 55, 192 60
+          C 202 60, 218 42, 232 22 C 238 14, 233 10, 227 18 C 216 36, 202 74, 190 108
+          M 188 60 C 204 56, 222 52, 238 50
+          C 233 60, 229 70, 232 74 C 238 61, 248 51, 256 52
+          M 270 52
+          C 258 51, 248 63, 254 73 C 259 77, 270 65, 274 53 C 270 63, 271 72, 278 74
+          C 285 74, 292 61, 298 52 C 294 62, 292 71, 295 74 C 301 61, 309 51, 316 52
+          C 320 53, 316 65, 319 73 C 325 61, 333 51, 340 52 C 343 54, 340 66, 344 73
+          C 352 76, 368 64, 374 54 C 378 47, 370 45, 362 53 C 353 62, 356 74, 370 74
+          C 382 74, 394 65, 402 52"
+          stroke="url(#sig-grad)"
+          stroke-width="3.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- Sharp tapering executive underline -->
+        <path class="sig-path sig-swoosh" d="M 108 92 C 195 82, 295 74, 398 70"
+          stroke="url(#sig-grad)"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Background Ambient Effects -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- 1. Sticky Glass Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand brand-signature" aria-label="Monoframe Home">
+        <svg class="signature-svg nav-sig" viewBox="0 0 430 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path class="sig-path" d="
+            M 14 54 C 24 22, 54 10, 74 22 C 62 42, 48 68, 38 92
+            C 52 60, 74 26, 92 18 C 84 44, 72 72, 66 90
+            C 78 62, 102 30, 120 22 C 110 48, 98 74, 100 80"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path class="sig-path" d="
+            M 100 80
+            C 108 78, 118 62, 126 56
+            C 118 62, 116 74, 124 76 C 132 77, 140 64, 134 56 C 130 52, 123 55, 126 60
+            C 134 60, 142 56, 148 52
+            C 144 62, 141 72, 143 76 C 149 62, 158 51, 166 52 C 170 54, 166 67, 169 75
+            C 176 77, 185 62, 192 55
+            C 184 61, 182 74, 190 76 C 198 77, 206 64, 200 56 C 196 52, 189 55, 192 60
+            C 202 60, 218 42, 232 22 C 238 14, 233 10, 227 18 C 216 36, 202 74, 190 108
+            M 188 60 C 204 56, 222 52, 238 50
+            C 233 60, 229 70, 232 74 C 238 61, 248 51, 256 52
+            M 270 52
+            C 258 51, 248 63, 254 73 C 259 77, 270 65, 274 53 C 270 63, 271 72, 278 74
+            C 285 74, 292 61, 298 52 C 294 62, 292 71, 295 74 C 301 61, 309 51, 316 52
+            C 320 53, 316 65, 319 73 C 325 61, 333 51, 340 52 C 343 54, 340 66, 344 73
+            C 352 76, 368 64, 374 54 C 378 47, 370 45, 362 53 C 353 62, 356 74, 370 74
+            C 382 74, 394 65, 402 52"
+            stroke="currentColor"
+            stroke-width="3.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner reveal">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Available for freelance projects</span>
+        </div>
+        <h1 class="hero-title">
+          Fast, modern static websites that convert visitors.
+        </h1>
+        <p class="hero-subtitle">
+          Custom-built for brands &amp; founders. Zero monthly server bloat.
+          Starting at ₹4,999 ($60) &bull; Delivered in 5&ndash;7 days.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start a Project</a>
+          <a href="#work" class="btn btn-secondary">View Live Work &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Work Section -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Selected Projects</span>
+          <h2 class="section-title">Featured Work</h2>
+          <p class="section-subtitle">
+            Explore interactive previews below—click any screenshot to inspect the full interface.
+          </p>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 1: Lif (QuickSOP) -->
+          <article class="project-row reveal" data-project="lif">
+            <div class="project-media">
+              <div class="mockup-frame" data-carousel="lif">
+                <div class="mockup-topbar">
+                  <div class="window-dots" aria-hidden="true">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                  </div>
+                  <span class="mockup-url">zee-ski.github.io/lif</span>
+                  <span class="mockup-counter">1 / 3</span>
+                </div>
+                <div class="mockup-viewport">
+                  <div class="mockup-slide is-active" data-caption="Lif — Overview & Issue Lookup">
+                    <img src="images/lif-1.png" alt="Lif QuickSOP Overview screenshot" loading="lazy" />
+                    <div class="img-fallback"><span>images/lif-1.png</span></div>
+                  </div>
+                  <div class="mockup-slide" data-caption="Lif — Admin Panel & Editor">
+                    <img src="images/lif-2.png" alt="Lif QuickSOP Admin Panel screenshot" loading="lazy" />
+                    <div class="img-fallback"><span>images/lif-2.png</span></div>
+                  </div>
+                  <div class="mockup-slide" data-caption="Lif — Mobile View & Feedback">
+                    <img src="images/lif-3.png" alt="Lif QuickSOP Mobile View screenshot" loading="lazy" />
+                    <div class="img-fallback"><span>images/lif-3.png</span></div>
+                  </div>
+
+                  <button type="button" class="carousel-btn prev" aria-label="Previous screenshot">&#8249;</button>
+                  <button type="button" class="carousel-btn next" aria-label="Next screenshot">&#8250;</button>
+                  <div class="carousel-dots" role="tablist" aria-label="Screenshot slides"></div>
+                  <span class="zoom-hint">Click to expand</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-index">01</span>
+              </div>
+              <h3 class="project-title">Lif (QuickSOP)</h3>
+              <p class="project-desc">
+                GitHub-backed static SOP &amp; issue-tracking web app with a browser admin panel.
+              </p>
+              <div class="tag-list">
+                <span class="tag">HTML/CSS/JS</span>
+                <span class="tag">GitHub API</span>
+                <span class="tag">Static App</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://zee-ski.github.io/lif/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Visit Live Site &#8599;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: ORBIT (Reversed alternating row on desktop) -->
+          <article class="project-row project-row--reverse reveal" data-project="orbit">
+            <div class="project-media">
+              <div class="mockup-frame" data-carousel="orbit">
+                <div class="mockup-topbar">
+                  <div class="window-dots" aria-hidden="true">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                  </div>
+                  <span class="mockup-url">link-bug.vercel.app</span>
+                  <span class="mockup-counter">1 / 3</span>
+                </div>
+                <div class="mockup-viewport">
+                  <div class="mockup-slide is-active" data-caption="ORBIT — Team Command Center">
+                    <img src="images/orbit-1.png" alt="ORBIT Team Command Center screenshot" loading="lazy" />
+                    <div class="img-fallback"><span>images/orbit-1.png</span></div>
+                  </div>
+                  <div class="mockup-slide" data-caption="ORBIT — Daily Issue Dashboard">
+                    <img src="images/orbit-2.png" alt="ORBIT Daily Issue Dashboard screenshot" loading="lazy" />
+                    <div class="img-fallback"><span>images/orbit-2.png</span></div>
+                  </div>
+                  <div class="mockup-slide" data-caption="ORBIT — Daily Tracking & Work Registry">
+                    <img src="images/orbit-3.png" alt="ORBIT Daily Tracking screenshot" loading="lazy" />
+                    <div class="img-fallback"><span>images/orbit-3.png</span></div>
+                  </div>
+
+                  <button type="button" class="carousel-btn prev" aria-label="Previous screenshot">&#8249;</button>
+                  <button type="button" class="carousel-btn next" aria-label="Next screenshot">&#8250;</button>
+                  <div class="carousel-dots" role="tablist" aria-label="Screenshot slides"></div>
+                  <span class="zoom-hint">Click to expand</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-index">02</span>
+                <span class="protected-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  Internal App &bull; Password Protected
+                </span>
+              </div>
+              <h3 class="project-title">ORBIT</h3>
+              <p class="project-desc">
+                Internal staff work registry &amp; End-of-Day reporting platform built for fast daily operations.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Web App</span>
+                <span class="tag">Work Registry</span>
+                <span class="tag">EOD Reporting</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary" data-open-gallery="orbit">
+                  View Full Screenshots
+                </button>
+                <a href="https://link-bug.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-text-link">
+                  Login Portal &#8599;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Multi-Utility Web App -->
+          <article class="project-row reveal" data-project="toolbox">
+            <div class="project-media">
+              <div class="mockup-frame" data-carousel="toolbox">
+                <div class="mockup-topbar">
+                  <div class="window-dots" aria-hidden="true">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                  </div>
+                  <span class="mockup-url">tool-box-seven-zeta.vercel.app</span>
+                  <span class="mockup-counter">1 / 3</span>
+                </div>
+                <div class="mockup-viewport">
+                  <div class="mockup-slide is-active" data-caption="Tool-box — Homepage Overview">
+                    <img src="images/toolbox-1.png" alt="Tool-box Homepage screenshot" loading="lazy" />
+                    <div class="img-fallback"><span>images/toolbox-1.png</span></div>
+                  </div>
+                  <div class="mockup-slide" data-caption="Tool-box — File Converter Suite">
+                    <img src="images/toolbox-2.png" alt="Tool-box File Converter screenshot" loading="lazy" />
+                    <div class="img-fallback"><span>images/toolbox-2.png</span></div>
+                  </div>
+                  <div class="mockup-slide" data-caption="Tool-box — Mobile Responsive View">
+                    <img src="images/toolbox-3.png" alt="Tool-box Mobile View screenshot" loading="lazy" />
+                    <div class="img-fallback"><span>images/toolbox-3.png</span></div>
+                  </div>
+
+                  <button type="button" class="carousel-btn prev" aria-label="Previous screenshot">&#8249;</button>
+                  <button type="button" class="carousel-btn next" aria-label="Next screenshot">&#8250;</button>
+                  <div class="carousel-dots" role="tablist" aria-label="Screenshot slides"></div>
+                  <span class="zoom-hint">Click to expand</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-index">03</span>
+              </div>
+              <h3 class="project-title">Multi-Utility Web App</h3>
+              <p class="project-desc">
+                Fast, browser-based utility suite built for everyday workflows and instant load times.
+              </p>
+              <div class="tag-list">
+                <span class="tag">JavaScript</span>
+                <span class="tag">Vercel</span>
+                <span class="tag">Utility Suite</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://tool-box-seven-zeta.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Visit Live Site &#8599;
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid reveal">
+          <!-- Left Column: Profile Card + Quick Stats -->
+          <div class="about-card">
+            <div class="profile-frame">
+              <img
+                src="images/irfan-profile.png"
+                alt="Irfan — Static Web Developer"
+                class="profile-img"
+                loading="lazy"
+              />
+              <div class="profile-fallback" aria-hidden="true">I</div>
+            </div>
+
+            <ul class="about-stats">
+              <li>India &bull; Remote Worldwide</li>
+              <li>5&ndash;7 Day Turnaround</li>
+              <li>Zero Hosting Bloat</li>
+            </ul>
+          </div>
+
+          <!-- Right Column: Introduction Copy + Skills -->
+          <div class="about-content">
+            <span class="eyebrow">About Me</span>
+            <h2 class="about-title">
+              Hey, I&rsquo;m Irfan &mdash; I build fast, no-bloat websites for brands.
+            </h2>
+            <p class="about-text">
+              I&rsquo;m a web developer based in India focused on helping brands, founders, and
+              growing businesses turn visitors into customers with clean, mobile-first static websites.
+            </p>
+            <p class="about-text">
+              Instead of slow page builders and recurring monthly server fees, I craft lightweight
+              HTML, CSS, and JavaScript sites deployed on modern static hosting&mdash;so your site
+              loads almost instantly, stays secure, and costs next to nothing to keep online.
+            </p>
+
+            <div class="tag-list about-skills" aria-label="Core skills">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Responsive UI</span>
+              <span class="tag">Vercel / GitHub Pages</span>
+              <span class="tag">Speed &amp; SEO</span>
+            </div>
+
+            <div class="about-actions">
+              <a href="#contact" class="btn btn-secondary">Let&rsquo;s Build Yours &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Pricing Section -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Transparent Pricing</span>
+          <h2 class="section-title">Simple, fixed packages</h2>
+          <p class="section-subtitle">
+            One-time build fee with zero recurring server costs for static hosting.
+          </p>
+
+          <!-- Animated Pill Toggle -->
+          <div class="currency-toggle" role="group" aria-label="Select currency">
+            <span class="toggle-thumb" aria-hidden="true"></span>
+            <button type="button" class="toggle-btn is-active" data-currency="inr">INR (₹)</button>
+            <button type="button" class="toggle-btn" data-currency="usd">USD ($)</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1 -->
+          <div class="price-card reveal">
+            <h3 class="price-tier">Landing Page</h3>
+            <div class="price-amount" data-inr="₹4,999 – ₹7,999" data-usd="$60 – $95">₹4,999 – ₹7,999</div>
+            <p class="price-desc">Best for single campaigns, product launches, or personal brands.</p>
+            <ul class="price-features">
+              <li>1 scrolling page</li>
+              <li>Mobile-responsive design</li>
+              <li>WhatsApp / contact button</li>
+              <li>Basic SEO setup</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-block">Get Started</a>
+          </div>
+
+          <!-- Tier 2 (Most Popular) -->
+          <div class="price-card price-card--featured reveal">
+            <span class="popular-badge">Most Popular</span>
+            <h3 class="price-tier">Standard Brand Site</h3>
+            <div class="price-amount" data-inr="₹8,000 – ₹15,000" data-usd="$95 – $180">₹8,000 – ₹15,000</div>
+            <p class="price-desc">Ideal for growing businesses needing a polished multi-page web presence.</p>
+            <ul class="price-features">
+              <li>4–5 custom pages</li>
+              <li>Lead capture form</li>
+              <li>Google Maps embed</li>
+              <li>Fast loading &amp; optimization</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-block">Get Started</a>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="price-card reveal">
+            <h3 class="price-tier">Custom / Interactive Site</h3>
+            <div class="price-amount" data-inr="₹18,000 – ₹30,000+" data-usd="$215 – $360+">₹18,000 – ₹30,000+</div>
+            <p class="price-desc">Tailored experiences with bespoke UI, animations, and deep polish.</p>
+            <ul class="price-features">
+              <li>6–10 pages</li>
+              <li>Custom animations</li>
+              <li>Custom UI design</li>
+              <li>Speed &amp; on-page SEO</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-block">Get Started</a>
+          </div>
+        </div>
+
+        <p class="pricing-footnote reveal">
+          Domain costs (~₹800–₹1,200/year) paid directly by the client. Zero recurring server fees for static hosting.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Contact Section -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="eyebrow">Start a Conversation</span>
+          <h2 class="contact-title">Ready to launch your brand website?</h2>
+          <p class="contact-subtitle">
+            Send a quick message with your goals or timeline and I’ll get back to you within 24 hours.
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:your.email@example.com" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              your.email@example.com
+            </a>
+            <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              @yourhandle
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Irfan. Built with clean HTML, CSS &amp; JS.</p>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Screenshot gallery viewer">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" aria-label="Close lightbox">&times;</button>
+      <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</button>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+        <div id="lightbox-fallback" class="img-fallback is-hidden"></div>
+      </div>
+      <button type="button" class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</button>
+      <div class="lightbox-meta">
+        <span id="lightbox-caption"></span>
+        <span id="lightbox-counter"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
