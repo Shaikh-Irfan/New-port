@@ -321,4 +321,57 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  /* ---------------------------------------------------------
+     7. Touch Swipe Support (Carousels & Lightbox)
+     --------------------------------------------------------- */
+  function attachSwipe(el, onLeft, onRight) {
+    let startX = 0;
+    let startY = 0;
+    el.addEventListener(
+      'touchstart',
+      (e) => {
+        startX = e.changedTouches[0].screenX;
+        startY = e.changedTouches[0].screenY;
+      },
+      { passive: true }
+    );
+    el.addEventListener(
+      'touchend',
+      (e) => {
+        const dx = e.changedTouches[0].screenX - startX;
+        const dy = e.changedTouches[0].screenY - startY;
+        // Only trigger horizontal swipe if user isn't scrolling vertically
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) onLeft();
+          else onRight();
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // Swipe inside each project mockup
+  document.querySelectorAll('.mockup-frame[data-carousel]').forEach((frame) => {
+    const viewport = frame.querySelector('.mockup-viewport');
+    const prevBtn = frame.querySelector('.carousel-btn.prev');
+    const nextBtn = frame.querySelector('.carousel-btn.next');
+    if (viewport && prevBtn && nextBtn) {
+      attachSwipe(
+        viewport,
+        () => nextBtn.click(),
+        () => prevBtn.click()
+      );
+    }
+  });
+
+  // Swipe inside the full-screen lightbox
+  const lbStage = document.querySelector('.lightbox-stage');
+  if (lbStage) {
+    attachSwipe(
+      lbStage,
+      () => stepLightbox(1),
+      () => stepLightbox(-1)
+    );
+  }
 });
